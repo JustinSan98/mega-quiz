@@ -5,7 +5,7 @@ from bilder import IMG
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); DEPS=os.path.join(HERE,'.deps')
 def num(s): return float(s) if '.' in s else int(s)
 qs,seen=[],set()
-for fn in ('fragen.txt','neu.txt'):
+for fn in ('fragen.txt','neu.txt','fragen2.txt'):
     for line in open(os.path.join(HERE,fn),encoding='utf8'):
         line=line.strip()
         if not line or line.startswith('#'): continue
@@ -29,10 +29,18 @@ s=s.replace('__FONT_CP7__',b64(F('fontsource-courier-prime-5.3.0','package','fil
 s=s.replace('__ICON180__',b64(os.path.join(HERE,'icon180.png'))).replace('__ICON512__',b64(os.path.join(HERE,'icon512.png')))
 s=s.replace('__SHAPES__',open(os.path.join(HERE,'shapes.js'),encoding='utf8').read())
 s=s.replace('__QUESTIONS__',json.dumps(qs,ensure_ascii=False))
-fb=json.load(open(os.path.join(HERE,'firebase.json')))
-s=s.replace('__ONLINE__',open(os.path.join(HERE,'online.js'),encoding='utf8').read().replace('__FBCONFIG__',json.dumps(fb)))
-s=s.replace('__QRLIB__',open(F('qrcode-generator-2.0.4','package','dist','qrcode.js'),encoding='utf8').read())
-s=s.replace('__APPHEAD__','<link rel="manifest" href="manifest.webmanifest">')
-s=s.replace('__APPSCRIPT__',"<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>")
-open(os.path.join(ROOT,'index.html'),'w',encoding='utf8').write(s)
-print('index.html',len(s.encode())//1024,'KB')
+import sys
+base=s.replace('__QRLIB__',open(F('qrcode-generator-2.0.4','package','dist','qrcode.js'),encoding='utf8').read())
+online_js=open(os.path.join(HERE,'online.js'),encoding='utf8').read()
+def variant(fb,app):
+    v=base.replace('__ONLINE__',online_js.replace('__FBCONFIG__',json.dumps(fb) if fb else 'null'))
+    v=v.replace('__APPHEAD__','<link rel="manifest" href="manifest.webmanifest">' if app else '')
+    v=v.replace('__APPSCRIPT__',"<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>" if app else '')
+    return v
+if len(sys.argv)>2 and sys.argv[1]=='--offline':
+    # Variante ohne Online-Modus (z. B. für die Claude-Seite)
+    open(sys.argv[2],'w',encoding='utf8').write(variant(None,False));print(sys.argv[2],'geschrieben')
+else:
+    v=variant(json.load(open(os.path.join(HERE,'firebase.json'))),True)
+    open(os.path.join(ROOT,'index.html'),'w',encoding='utf8').write(v)
+    print('index.html',len(v.encode())//1024,'KB')

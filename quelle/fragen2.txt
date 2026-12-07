@@ -1,0 +1,226 @@
+# Erweiterung Dezember 2026 – mehr Abwechslung (weniger Jahreszahlen, mehr Namen, Mengen, Orte)
+# Format wie fragen.txt
+Geografie|w|Was ist die Hauptstadt von Island?|Reykjavík;Reykjavik
+Geografie|w|Was ist die Hauptstadt von Argentinien?|Buenos Aires
+Geografie|w|Was ist die Hauptstadt von Südkorea?|Seoul
+Geografie|w|Was ist die Hauptstadt von Ägypten?|Kairo;Cairo
+Geografie|w|Was ist die Hauptstadt von Finnland?|Helsinki
+Geografie|w|Was ist die Hauptstadt von Polen?|Warschau;Warszawa;Warsaw
+Geografie|w|Welche Stadt ist Bundesstadt (Hauptstadt) der Schweiz?|Bern
+Geografie|w|Was ist die Hauptstadt von Vietnam?|Hanoi
+Geografie|w|Was ist die Hauptstadt von Peru?|Lima
+Geografie|w|Welcher Fluss fließt durch Köln?|Rhein
+Geografie|w|Welcher Fluss fließt durch Paris?|Seine
+Geografie|w|Welcher Fluss fließt durch London?|Themse;Thames
+Geografie|w|Was ist der größte Ozean der Erde?|Pazifik;Pazifischer Ozean;Stiller Ozean
+Geografie|w|Auf welchem Kontinent liegt Ägypten?|Afrika
+Geografie|w|Welches Land hat die Form eines Stiefels?|Italien;Italy
+Geografie|w|Was ist die größte Insel Deutschlands?|Rügen
+Geografie|w|In welchem Gebirge liegt die Zugspitze?|Alpen;Wettersteingebirge;Wetterstein
+Geografie|w|Welches EU-Land hat die meisten Einwohner?|Deutschland;Germany
+Geografie|w|Was ist das flächenmäßig größte Land der Erde?|Russland;Russia
+Geografie|w|Welche Stadt ist die bevölkerungsreichste Deutschlands?|Berlin
+Geografie|w|In welcher Stadt steht die Golden Gate Bridge?|San Francisco
+Geografie|w|In welchem Land liegt die Ruinenstadt Machu Picchu?|Peru
+Geografie|n|Wie viele Nachbarländer hat Deutschland?|9|Länder
+Geografie|n|Wie viele Hauptinseln hat Hawaii?|8|Inseln
+Geografie|n|Wie viele Einwohner hat Hamburg ungefähr?|1900000|Menschen
+Geografie|n|Wie viele Einwohner hat München ungefähr?|1500000|Menschen
+Geografie|n|Wie viele Einwohner hat New York City ungefähr?|8300000|Menschen
+Geografie|n|Wie viele Einwohner hat die Präfektur Tokio ungefähr?|14000000|Menschen
+Geografie|n|Wie hoch ist der Feldberg im Schwarzwald?|1493|Meter
+Geografie|n|Wie hoch ist der Vesuv?|1281|Meter
+Geografie|n|Wie weit ist es Luftlinie von Berlin nach Paris?|878|Kilometer
+Geografie|n|Wie weit ist es Luftlinie von München nach Rom?|698|Kilometer
+Geografie|n|Wie tief ist der Bodensee an der tiefsten Stelle?|251|Meter
+Geografie|n|Wie lang ist die Mosel?|544|Kilometer
+Geografie|n|Wie lang ist der Main?|527|Kilometer
+Geografie|n|Wie viele unabhängige Staaten liegen in Südamerika?|12|Staaten
+Geografie|n|Wie groß ist das Mittelmeer ungefähr?|2500000|Quadratkilometer
+Geschichte|w|Welcher Pharao wurde 1922 durch sein fast unberührtes Grab berühmt?|Tutanchamun;Tutankhamun;Tutenchamun
+Geschichte|w|Welches Volk erbaute Machu Picchu?|Inka;Inkas;Inca
+Geschichte|w|Wer malte die Mona Lisa?|Leonardo da Vinci;da Vinci;Leonardo
+Geschichte|w|Welcher römische Feldherr überschritt 49 v. Chr. den Rubikon?|Julius Caesar;Caesar;Cäsar
+Geschichte|w|Welcher bayerische König ließ Schloss Neuschwanstein bauen?|Ludwig II.;Ludwig II;Ludwig;Ludwig der Zweite;König Ludwig
+Geschichte|w|Mit welchem Schiff segelten die Pilgerväter 1620 nach Amerika?|Mayflower
+Geschichte|w|Wer erfand in Europa den Buchdruck mit beweglichen Lettern?|Johannes Gutenberg;Gutenberg
+Geschichte|w|Welche Königin regierte Großbritannien von 1837 bis 1901?|Victoria;Viktoria;Königin Victoria;Queen Victoria
+Geschichte|w|Welcher US-Präsident trat 1974 wegen der Watergate-Affäre zurück?|Richard Nixon;Nixon
+Geschichte|w|Welche Stadt war von 1949 bis 1990 Hauptstadt der Bundesrepublik?|Bonn
+Geschichte|w|Wie heißt der römische Grenzwall in Germanien?|Limes
+Geschichte|w|Für welches Land fand Vasco da Gama den Seeweg nach Indien?|Portugal
+Geschichte|w|Welcher Kaiser wurde auf die Insel St. Helena verbannt?|Napoleon;Napoleon Bonaparte;Napoleon I.
+Geschichte|w|Wie hieß die Staatspartei der DDR (Abkürzung)?|SED
+Geschichte|n|Wie viele Jahre stand die Berliner Mauer?|28|Jahre
+Geschichte|n|Wie alt wurde Napoleon?|51|Jahre
+Geschichte|n|Wie viele Ehefrauen hatte Heinrich VIII.?|6|Frauen
+Geschichte|n|Wie alt wurde Martin Luther?|62|Jahre
+Geschichte|n|Wie viele Jahre regierte Queen Elizabeth II.?|70|Jahre
+Geschichte|n|Wie viele Jahre dauerte der Zweite Weltkrieg in Europa (gerundet)?|6|Jahre
+Geschichte|n|In welchem Jahr wurde der Euro als Bargeld eingeführt?|2002|Jahr
+Geschichte|n|Wie hoch war die Berliner Mauer ungefähr?|3.6|Meter
+Geschichte|n|Wie lang war die Mauer rund um West-Berlin ungefähr?|155|Kilometer
+Geschichte|n|In welchem Jahr endete der Erste Weltkrieg?|1918|Jahr
+Geschichte|n|Wie alt wurde Kleopatra?|39|Jahre
+Geschichte|n|In welchem Jahr wurde das Brandenburger Tor fertiggestellt?|1791|Jahr
+Politik|w|Wie heißt der Amtssitz des Bundeskanzlers in Berlin?|Bundeskanzleramt;Kanzleramt
+Politik|w|In welchem Gebäude tagt der Bundestag?|Reichstagsgebäude;Reichstag
+Politik|w|Wie heißt der Amts- und Wohnsitz des US-Präsidenten?|Weißes Haus;White House
+Politik|w|Wie heißt die große Kammer des österreichischen Parlaments?|Nationalrat
+Politik|w|Wie heißt das höchste Gericht der USA?|Supreme Court;Oberster Gerichtshof
+Politik|w|Wer wählt in Deutschland den Bundeskanzler?|Bundestag;Der Bundestag
+Politik|w|Wie heißt die Europahymne?|Ode an die Freude;Ode to Joy;Freude schöner Götterfunken
+Politik|w|Welches Land trat 2020 aus der EU aus?|Großbritannien;Vereinigtes Königreich;UK;England
+Politik|w|In welcher Stadt wurde 1949 der NATO-Vertrag unterzeichnet?|Washington;Washington D.C.
+Politik|w|In welcher Stadt sitzt die Welthandelsorganisation (WTO)?|Genf;Geneva
+Politik|w|In welcher Stadt hat die UNESCO ihren Sitz?|Paris
+Politik|w|Mit welcher Stimme wählt man bei der Bundestagswahl eine Partei?|Zweitstimme
+Politik|n|Wie viele Mitglieder hat der UN-Sicherheitsrat insgesamt?|15|Mitglieder
+Politik|n|Wie viele Wahlleute braucht man, um US-Präsident zu werden?|270|Wahlleute
+Politik|n|Wie viele Wahlleute gibt es in den USA insgesamt?|538|Wahlleute
+Politik|n|Wie viele Länder gehören seit 2025 zum Schengen-Raum?|29|Länder
+Politik|n|Wie viele Jahre dauert eine Amtszeit im US-Senat?|6|Jahre
+Politik|n|Wie viele Jahre dauert eine Amtszeit im US-Repräsentantenhaus?|2|Jahre
+Politik|n|Wie viele Gründungsstaaten hatte die EWG?|6|Staaten
+Politik|n|Wie viele Kantone hat die Schweiz?|26|Kantone
+Politik|n|Ab welchem Alter darf man für den Bundestag kandidieren?|18|Jahre
+Politik|n|Wie viele Jahre dauert die Amtszeit des französischen Präsidenten?|5|Jahre
+Politik|n|Wie viele Bundesländer hat Österreich?|9|Bundesländer
+Politik|n|Wie viele Bundesstaaten haben die USA?|50|Bundesstaaten
+Wissenschaft und Natur|w|Welches ist das schnellste Landtier?|Gepard;Cheetah
+Wissenschaft und Natur|w|Welcher Vogel kann rückwärts fliegen?|Kolibri;Kolibris
+Wissenschaft und Natur|w|Was ist das größte Landtier?|Afrikanischer Elefant;Elefant
+Wissenschaft und Natur|w|Welches Gas atmen wir als Abfallprodukt aus?|Kohlendioxid;Kohlenstoffdioxid;CO2
+Wissenschaft und Natur|w|Wie heißt der größte Mond des Saturn?|Titan
+Wissenschaft und Natur|w|Wer formulierte das Gravitationsgesetz (die Apfel-Anekdote)?|Isaac Newton;Newton
+Wissenschaft und Natur|w|Welches Metall ist bei Raumtemperatur flüssig?|Quecksilber;Mercury
+Wissenschaft und Natur|w|Wie lautet das chemische Symbol für Natrium?|Na
+Wissenschaft und Natur|w|Wie heißen die Blutgefäße, die Blut vom Herzen wegführen?|Arterien;Arterie;Schlagadern;Schlagader
+Wissenschaft und Natur|w|Welcher Planet hat die auffälligsten Ringe?|Saturn
+Wissenschaft und Natur|w|Wer entdeckte das Penicillin?|Alexander Fleming;Fleming
+Wissenschaft und Natur|w|Wie nennt man Tiere, die nur Pflanzen fressen?|Pflanzenfresser;Herbivoren;Herbivore
+Wissenschaft und Natur|n|Wie viele Beine hat ein Insekt?|6|Beine
+Wissenschaft und Natur|n|Wie viele Knochen hat ein Hai?|0|Knochen
+Wissenschaft und Natur|n|Wie viele Zähne hat ein erwachsener Hund?|42|Zähne
+Wissenschaft und Natur|n|Wie weit ist die Sonne von der Erde entfernt?|150|Millionen Kilometer
+Wissenschaft und Natur|n|Wie lange braucht Licht vom Mond zur Erde?|1.3|Sekunden
+Wissenschaft und Natur|n|Wie viele Arme hat ein Seestern meistens?|5|Arme
+Wissenschaft und Natur|n|Wie viele Kammern hat das menschliche Herz?|4|Kammern
+Wissenschaft und Natur|n|Wie viele Tage braucht die Erde für eine Runde um die Sonne?|365.25|Tage
+Wissenschaft und Natur|n|Wie viel Prozent des Körpers eines Erwachsenen sind ungefähr Wasser?|60|Prozent
+Wissenschaft und Natur|n|Wie viele Augen haben die meisten Spinnen?|8|Augen
+Wissenschaft und Natur|n|Wie viele Höcker hat ein Dromedar?|1|Höcker
+Musik|w|Welche Band sang „Bohemian Rhapsody“?|Queen
+Musik|w|Wer sang „Halo“ und „Single Ladies“?|Beyoncé;Beyonce
+Musik|w|Welcher deutsche Rapper sang „Bilder im Kopf“?|Sido
+Musik|w|Wer sang 1984 „Männer“?|Herbert Grönemeyer;Grönemeyer
+Musik|w|Welche Band sang „Viva la Vida“?|Coldplay
+Musik|w|Wer komponierte die „Mondscheinsonate“?|Ludwig van Beethoven;Beethoven
+Musik|w|Welche Band sang „Mr. Brightside“?|The Killers;Killers
+Musik|w|Aus welchem Land kommt die Band Rammstein?|Deutschland;Germany
+Musik|w|Wer sang „Uptown Funk“ zusammen mit Mark Ronson?|Bruno Mars
+Musik|w|Welche Sängerin landete mit „Bad Romance“ einen Welthit?|Lady Gaga;Gaga
+Musik|w|Welches Saiteninstrument hat beim Konzertmodell 47 Saiten?|Harfe;Konzertharfe
+Musik|w|Welche Band sang „Yellow Submarine“?|The Beatles;Beatles
+Musik|n|Wie viele Saiten hat ein normaler E-Bass?|4|Saiten
+Musik|n|Wie viele Mitglieder hatte ABBA?|4|Mitglieder
+Musik|n|Wie viele Linien hat ein Notensystem?|5|Linien
+Musik|n|In welchem Jahr gewann Conchita Wurst den ESC?|2014|Jahr
+Musik|n|In welchem Jahr erschien „Hey Jude“ von den Beatles?|1968|Jahr
+Musik|n|Wie alt wurde Amy Winehouse?|27|Jahre
+Musik|n|Wie alt wurde Elvis Presley?|42|Jahre
+Musik|n|Wie alt wurde Whitney Houston?|48|Jahre
+Musik|n|Wie lang ist „Bohemian Rhapsody“ ungefähr?|6|Minuten
+Film und Serien|w|Wie heißt der Hund von Tim in „Tim und Struppi“?|Struppi;Snowy
+Film und Serien|w|Wie heißt der Schneemann in „Die Eiskönigin“?|Olaf
+Film und Serien|w|Wie heißt der Cowboy in „Toy Story“?|Woody
+Film und Serien|w|Wie heißt Nemos Vater?|Marlin
+Film und Serien|w|In welcher Kleinstadt spielt „Stranger Things“?|Hawkins
+Film und Serien|w|Wer spielt Hermine in den Harry-Potter-Filmen?|Emma Watson;Watson
+Film und Serien|w|Welcher Superheld heißt mit bürgerlichem Namen Peter Parker?|Spider-Man;Spiderman;Spinne
+Film und Serien|w|Welcher Superheld heißt mit bürgerlichem Namen Bruce Wayne?|Batman
+Film und Serien|w|Wie heißt der Schulleiter von Hogwarts mit dem langen weißen Bart?|Dumbledore;Albus Dumbledore
+Film und Serien|w|Wie heißt der kleine Aufräum-Roboter aus dem Pixar-Film von 2008?|WALL·E;WALL-E;Wall E;Walle
+Film und Serien|w|Wer spielte Forrest Gump?|Tom Hanks;Hanks
+Film und Serien|w|Wer spielte den Joker in „The Dark Knight“?|Heath Ledger;Ledger
+Film und Serien|n|Wie viele Oscars gewann „Ben Hur“ (1959)?|11|Oscars
+Film und Serien|n|Wie lang ist der Film „Titanic“?|194|Minuten
+Film und Serien|n|Wie viele Staffeln hat „The Big Bang Theory“?|12|Staffeln
+Film und Serien|n|Wie viele Staffeln hat „Breaking Bad“?|5|Staffeln
+Film und Serien|n|Wie viele Folgen hat die erste Staffel von „Squid Game“?|9|Folgen
+Film und Serien|n|Wie viele Dalmatiner kommen im Titel des Disney-Klassikers vor?|101|Dalmatiner
+Film und Serien|n|In welchem Jahr erschien der erste „Shrek“?|2001|Jahr
+Film und Serien|n|In welchem Jahr erschien „Findet Nemo“?|2003|Jahr
+Film und Serien|n|Wie viele Oscars gewann „Der Herr der Ringe: Die Rückkehr des Königs“?|11|Oscars
+Sport|w|Welcher Tennisspieler gewann die French Open am häufigsten?|Rafael Nadal;Nadal
+Sport|w|Welches Land wurde 2024 Fußball-Europameister?|Spanien;Spain
+Sport|w|In welchem Land fand die Fußball-WM 2022 statt?|Katar;Qatar
+Sport|w|Welche Sportart wird beim Super Bowl gespielt?|American Football;Football
+Sport|w|Welcher Deutsche gewann 1985 mit 17 Jahren Wimbledon?|Boris Becker;Becker
+Sport|w|Welcher Verein spielt im Signal Iduna Park?|Borussia Dortmund;BVB;Dortmund
+Sport|w|Wie heißt der Geißbock des 1. FC Köln?|Hennes
+Sport|w|Welche Stadt richtet die Olympischen Sommerspiele 2028 aus?|Los Angeles;LA
+Sport|n|Wie viele Spieler einer Handballmannschaft stehen auf dem Feld (mit Torwart)?|7|Spieler
+Sport|n|Wie viele Spieler einer Basketballmannschaft stehen auf dem Feld?|5|Spieler
+Sport|n|Wie lang ist das Spielfeld bei einer Fußball-WM?|105|Meter
+Sport|n|Wie hoch hängt das Volleyballnetz bei den Männern?|2.43|Meter
+Sport|n|Wie viele Punkte gibt es in der Bundesliga für einen Sieg?|3|Punkte
+Sport|n|Wie viele Minuten dauert ein NBA-Spiel regulär?|48|Minuten
+Sport|n|Wie viele Bundesliga-Tore schoss Robert Lewandowski in der Saison 2020/21?|41|Tore
+Sport|n|Wie viele Bundesliga-Tore schoss Gerd Müller in der Saison 1971/72?|40|Tore
+Sport|n|Wie weit ist der Weltrekord im Weitsprung der Männer?|8.95|Meter
+Sport|n|Wie hoch ist ein Tischtennisnetz?|15.25|Zentimeter
+Sport|n|Wie viele Felder hat eine Dartscheibe mit Zahlen?|20|Felder
+Sport|n|Wie viele Spieler hat eine Rugby-Union-Mannschaft auf dem Feld?|15|Spieler
+Technik und Games|w|Wie heißt die Prinzessin, die Mario immer wieder rettet?|Peach;Prinzessin Peach
+Technik und Games|w|Wie heißt Marios Erzfeind?|Bowser
+Technik und Games|w|In welchem Spiel schleichen sich explodierende Creeper an?|Minecraft
+Technik und Games|w|Wofür steht die Abkürzung „PC“?|Personal Computer
+Technik und Games|w|Wofür steht „HTML“?|Hypertext Markup Language
+Technik und Games|w|Wer gründete Amazon?|Jeff Bezos;Bezos
+Technik und Games|w|Welches Unternehmen betreibt die Suchmaschine Bing?|Microsoft
+Technik und Games|w|Wer erfand das World Wide Web?|Tim Berners-Lee;Berners-Lee;Berners Lee
+Technik und Games|w|In welchem Spiel muss man als „Impostor“ unerkannt bleiben?|Among Us
+Technik und Games|w|Welche Farbe hat Pac-Man?|Gelb;Yellow
+Technik und Games|n|Wie viele Megabyte sind ein Gigabyte (dezimal)?|1000|Megabyte
+Technik und Games|n|In welchem Jahr erschien die PlayStation 5?|2020|Jahr
+Technik und Games|n|In welchem Jahr erschien das erste „Tetris“?|1984|Jahr
+Technik und Games|n|In welchem Jahr kam die Nintendo Wii raus?|2006|Jahr
+Technik und Games|n|In welchem Jahr erschien „Super Mario 64“?|1996|Jahr
+Technik und Games|n|Wie viele Geister jagen Pac-Man?|4|Geister
+Technik und Games|n|Wie viele verschiedene Steinformen gibt es bei Tetris?|7|Formen
+Technik und Games|n|Wie viele Spieler starten in einer normalen „Fortnite“-Runde?|100|Spieler
+Technik und Games|n|In welchem Jahr wurde Tesla gegründet?|2003|Jahr
+Technik und Games|n|In welchem Jahr wurde Twitter gegründet?|2006|Jahr
+Alltag und Popkultur|w|Welche Farbe entsteht aus Rot und Blau?|Lila;Violett;Purpur
+Alltag und Popkultur|w|Wie heißt der beste Freund der Biene Maja?|Willi
+Alltag und Popkultur|w|Wie heißt Berts Freund in der Sesamstraße?|Ernie
+Alltag und Popkultur|w|Was isst das Krümelmonster am liebsten?|Kekse;Keks;Cookies
+Alltag und Popkultur|w|Welche Comicfigur wird durch Spinat stark?|Popeye
+Alltag und Popkultur|w|Wie heißt der Hund von Charlie Brown?|Snoopy
+Alltag und Popkultur|w|Welche deutsche Firma ist für Teddybären mit „Knopf im Ohr“ bekannt?|Steiff
+Alltag und Popkultur|w|Wie heißt die berühmte Puppe, deren Freund Ken heißt?|Barbie
+Alltag und Popkultur|w|In welchem Land wurde LEGO gegründet?|Dänemark;Denmark
+Alltag und Popkultur|w|Welches teure Gewürz wird aus Krokusblüten gewonnen?|Safran
+Alltag und Popkultur|w|Aus welchem Land stammt Sushi?|Japan
+Alltag und Popkultur|w|Welche Frucht ist die Hauptzutat von Guacamole?|Avocado
+Alltag und Popkultur|w|Wie heißt das Gegenteil von Ebbe?|Flut
+Alltag und Popkultur|n|Wie viele Spielfiguren hat jeder bei „Mensch ärgere Dich nicht“?|4|Figuren
+Alltag und Popkultur|n|Wie viele Kartenfarben gibt es bei UNO (ohne schwarze Karten)?|4|Farben
+Alltag und Popkultur|n|Wie viel Gramm Zucker steckt ungefähr in einem Liter Cola?|106|Gramm
+Alltag und Popkultur|n|Wie viele Stunden schläft eine Hauskatze ungefähr pro Tag?|15|Stunden
+Alltag und Popkultur|n|Mit wie vielen Würfeln spielt man Kniffel?|5|Würfel
+Alltag und Popkultur|n|Auf wie vielen Punkten setzt man bei Mühle die Steine?|24|Punkte
+Alltag und Popkultur|n|Aus wie vielen Flächen besteht ein klassischer Fußball?|32|Flächen
+Größenvergleich|s|Wie hoch ist der Eiffelturm im Vergleich zum Berliner Fernsehturm?|330|Meter|Fernsehturm|368|fernsehturm|Eiffelturm|eiffel
+Größenvergleich|s|Wie hoch ist der Burj Khalifa im Vergleich zum Empire State Building (mit Antenne)?|828|Meter|Empire State Building|443|empire|Burj Khalifa|burj
+Größenvergleich|s|Wie hoch ist der Kölner Dom im Vergleich zum Brandenburger Tor?|157|Meter|Brandenburger Tor|26|brandenburg|Kölner Dom|koelnerdom
+Größenvergleich|s|Wie hoch ist eine Giraffe im Vergleich zu einem Doppeldeckerbus?|5.5|Meter|Doppeldecker|4.4|bus|Giraffe|giraffe
+Größenvergleich|s|Wie hoch ist ein Elefantenbulle (Schulterhöhe) im Vergleich zu einem Menschen?|3.3|Meter|Mensch|1.8|person|Elefant|elephant
+Größenvergleich|s|Wie groß ist ein Kaiserpinguin im Vergleich zu einem Menschen?|1.2|Meter|Mensch|1.8|person|Kaiserpinguin|penguin
+Größenvergleich|s|Wie hoch ist ein Auto im Vergleich zu einem Strauß?|1.5|Meter|Strauß|2.5|ostrich|Auto|car
+Größenvergleich|s|Wie groß ist eine sitzende Hauskatze im Vergleich zu einem Apfel?|30|Zentimeter|Apfel|8|apple|Hauskatze|cat
+Größenvergleich|s|Wie hoch ist ein Smartphone im Vergleich zu einem Gummibärchen?|15|Zentimeter|Gummibärchen|2|gummybear|Smartphone|phone
+Größenvergleich|s|Wie hoch ist ein Hühnerei im Vergleich zu einer Waldameise?|5.7|Zentimeter|Ameise|0.9|ant|Hühnerei|egg
+Größenvergleich|s|Wie hoch ist die Zugspitze im Vergleich zum Burj Khalifa?|2962|Meter|Burj Khalifa|828|burj|Zugspitze|zugspitze
+Größenvergleich|s|Wie hoch ist der Mount Everest im Vergleich zum Kilimandscharo?|8849|Meter|Kilimandscharo|5895|kilimandscharo|Everest|everest

@@ -96,6 +96,14 @@ input::placeholder{color:var(--muted);opacity:.8}
 .toggle input:checked + .box::after{content:"✗";font-family:var(--f-type);font-size:26px;line-height:1;color:var(--ink)}
 .toggle input:focus-visible + .box{box-shadow:0 0 0 3px var(--shadow)}
 #resume{margin-bottom:12px}
+.timer{display:flex;align-items:center;gap:12px;margin:-4px 0 14px}
+.timer .tbar{flex:1;height:14px;border:2px solid var(--line);border-radius:6px;background:var(--paper-2);overflow:hidden}
+.timer .tfill{height:100%;width:100%;background:var(--pc);transform-origin:left center;transition:transform .1s linear}
+.timer .tsec{font-family:var(--f-type);font-size:30px;min-width:48px;text-align:right;line-height:1}
+.timer.urgent .tsec{color:var(--bad);animation:tpulse .5s ease-in-out infinite alternate}
+.timer.urgent .tfill{background:var(--bad)}
+@keyframes tpulse{to{transform:scale(1.18)}}
+.tbadge{display:inline-block;font-size:14px;color:var(--muted);margin-left:8px}
 .modebtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .modebtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
 .modebtn .mtitle{font-family:var(--f-type);font-size:25px}
@@ -136,7 +144,7 @@ input::placeholder{color:var(--muted);opacity:.8}
 .who .count{font-family:var(--f-body);font-size:16px;color:var(--muted)}
 .row{display:flex;gap:10px}
 .row .btn{flex-shrink:0}
-@media (max-width:380px){.row{flex-direction:column}.row .btn{width:100%}}
+@media (max-width:440px){.row{flex-direction:column}.row .btn{width:100%}}
 .center{text-align:center}
 
 /* Größenvergleich */
@@ -286,6 +294,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bor
         <div class="cathead"><h2>Kategorien</h2><button type="button" class="linkbtn" id="lobbyCatAll">Alle abwählen</button></div>
         <div class="chips" id="lobbyChips"></div>
         <label class="toggle" style="margin-top:16px"><input type="checkbox" id="lobbyPoints" checked><span class="box"></span><span>Punkte zählen</span></label>
+        <label class="toggle"><input type="checkbox" id="lobbyTimer"><span class="box"></span><span>Mit Timer spielen (10 Sekunden pro Tipp)</span></label>
       </div>
       <p class="err" id="lobbyErr"></p>
       <button class="btn primary full big" id="lobbyStart" type="button">Spiel starten</button>
@@ -309,6 +318,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bor
     <div class="card">
       <h2>Optionen</h2>
       <label class="toggle" style="margin-top:8px"><input type="checkbox" id="optPoints" checked><span class="box"></span><span>Punkte zählen</span></label>
+      <label class="toggle"><input type="checkbox" id="optTimer"><span class="box"></span><span>Mit Timer spielen (10 Sekunden pro Tipp)</span></label>
       <p class="note">Mehrere Spieler: Rundensieg = 1 Punkt. Allein: 0 bis 10 Punkte pro Frage, je nachdem wie nah du dran bist.</p>
     </div>
     <p class="err" id="nErr"></p>
@@ -327,6 +337,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bor
     <div class="card turn" id="turn">
       <p class="pass" id="pass" hidden></p>
       <p class="who"><span class="dot"></span><span id="who"></span><span class="count" id="count"></span></p>
+      <div class="timer" id="timer" hidden><div class="tbar"><div class="tfill" id="timerFill"></div></div><span class="tsec" id="timerSec">10</span></div>
+      <button class="btn primary full big" id="readyBtn" type="button" hidden>Bereit – Timer starten</button>
       <div id="textIn" class="row">
         <input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="btn primary" id="ok" type="button">Tipp abgeben</button>
@@ -595,6 +607,7 @@ function startRound(){
   loadQuestion(true);
 }
 function loadQuestion(isNewRound){
+  stopTimer();
   cur=pickQuestion();tips={};step=0;busy=false;
   setStamp($('stamp'),cur.c);
   $('q').textContent=cur.q;
@@ -616,6 +629,14 @@ function showStep(){
   $('pass').hidden=step===0;
   $('pass').textContent=step===0?'':S.names[order[step-1]]+' hat getippt. Handy an '+S.names[p]+' weitergeben.';
   $('e').textContent='';
+  stopTimer();$('readyBtn').hidden=true;
+  showInputs();
+  if(timerEnabled()){
+    if(step===0)armTimer();
+    else{$('textIn').hidden=true;$('sizeIn').hidden=true;$('readyBtn').hidden=false;$('readyBtn').textContent='Bereit – Timer starten'}
+  }
+}
+function showInputs(){
   if(cur.t==='s'){
     $('textIn').hidden=true;$('sizeIn').hidden=false;
     var sl=$('slider');sl.value=String(Math.max(1,Math.round(cur.rv/sizeMax*1000)));
@@ -628,6 +649,32 @@ function showStep(){
   }
 }
 function sliderVal(){return sizeMax*Number($('slider').value)/1000}
+/* ---------- Timer ---------- */
+var TIMER_MS=window.__SQ_TIMER_MS||10000,tmr={id:null,end:0,pending:false};
+function timerEnabled(){return online()?!!(GAME&&GAME.settings&&GAME.settings.timer):!!(S&&S.timer)}
+function stopTimer(){if(tmr.id)clearInterval(tmr.id);tmr.id=null;tmr.pending=false;$('timer').hidden=true;$('timer').classList.remove('urgent')}
+function startTimer(){
+  if(tmr.id)clearInterval(tmr.id);tmr.id=null;tmr.pending=false;
+  if(!timerEnabled()||$('turn').hidden)return;
+  tmr.end=Date.now()+TIMER_MS;$('timer').hidden=false;tickTimer();tmr.id=setInterval(tickTimer,100);
+}
+function armTimer(){if(!timerEnabled())return;if($('intro').hidden)startTimer();else{tmr.pending=true;$('timer').hidden=false;$('timerSec').textContent=Math.round(TIMER_MS/1000);$('timerFill').style.transform='scaleX(1)'}}
+function tickTimer(){
+  var left=Math.max(0,tmr.end-Date.now());
+  $('timerSec').textContent=Math.ceil(left/1000);$('timerFill').style.transform='scaleX('+(left/TIMER_MS)+')';
+  $('timer').classList.toggle('urgent',left<=3000);
+  if(left<=0){stopTimer();timeUp()}
+}
+function readTipQuiet(){
+  if(cur.t==='s')return sliderVal();
+  var raw=$('in').value;
+  if(cur.t==='n'){var v=parseNum(raw);return isNaN(v)?null:v}
+  return norm(raw)?raw.trim():null;
+}
+function timeUp(){if($('turn').hidden)return;var v=readTipQuiet();submitValue(v===null?NONE:v)}
+var NONE='__none__';
+function isNone(t){return t===NONE}
+function keyCmp(a,b){return a.key===b.key?0:(b.key>a.key?1:-1)}
 function drawSizeInput(){
   var p=order[step];
   drawChart($('sizeSvg'),[
@@ -647,8 +694,12 @@ function readTip(){
   return raw.trim();
 }
 function submitTip(){
-  if(online()){submitOnline();return}
   var v=readTip();if(v===null)return;
+  submitValue(v);
+}
+function submitValue(v){
+  stopTimer();
+  if(online()){submitOnlineValue(v);return}
   tips[order[step]]=v;$('in').value='';$('in').blur();
   step++;
   if(step<order.length){showStep();window.scrollTo(0,$('qcard').offsetTop>0?0:0)}
@@ -671,9 +722,12 @@ function showIntroCustom(title,who,color){
   window.scrollTo(0,0);
 }
 function hideIntro(){
-  clearTimeout(introTimer);if($('intro').hidden)return;
-  $('intro').hidden=true;
-  var qc=$('qcard');qc.classList.remove('drop');void qc.offsetWidth;qc.classList.add('drop');
+  clearTimeout(introTimer);
+  if(!$('intro').hidden){
+    $('intro').hidden=true;
+    var qc=$('qcard');qc.classList.remove('drop');void qc.offsetWidth;qc.classList.add('drop');
+  }
+  if(tmr.pending)startTimer();
 }
 
 /* ---------- Animationen ---------- */
@@ -719,6 +773,7 @@ function confetti(colors,originEl){
 function evaluate(){
   return order.map(function(p){
     var t=tips[p];
+    if(isNone(t))return {p:p,tip:'–',key:-Infinity,correct:false,none:true,verdict:'Zeit abgelaufen',cls:'bad'};
     if(cur.t==='n'){var d=Math.abs(t-cur.a);
       var un=isYear(cur)?(d===1?'\u00a0Jahr':'\u00a0Jahre'):'';return {p:p,tip:fmt(t,cur),key:-d,correct:d===0,verdict:d===0?'Exakt!':'daneben um '+fmt(d,cur)+un,cls:d===0?'ok':''}}
     if(cur.t==='s'){var d2=Math.abs(t-cur.a),rel=d2/cur.a,hit=rel<=0.02;
@@ -730,6 +785,7 @@ function evaluate(){
 }
 function soloPoints(){
   var t=tips[order[0]];
+  if(isNone(t))return 0;
   if(cur.t==='w'){var ws=wordScore(t,cur.a);return ws>=OK?10:Math.floor(ws*6)}
   if(cur.t==='n'&&isYear(cur)){return Math.max(0,10-Math.ceil(Math.abs(t-cur.a)/2))}
   if(t<=0||cur.a<=0)return t===cur.a?10:0;
@@ -742,7 +798,7 @@ async function reveal(){
   if(busy)return;busy=true;
   $('allDone').hidden=true;$('skipQ').hidden=true;$('res').hidden=false;$('win').hidden=true;$('next').hidden=true;$('winPts').hidden=true;
   var lab=$('ansLabel'),ans=$('ans');lab.textContent='Die richtige Antwort ist';lab.classList.add('dots');ans.textContent=' ';ans.classList.remove('stamped');
-  var res=evaluate().sort(function(a,b){return b.key-a.key});
+  var res=evaluate().sort(keyCmp);
   var best=res[0].key,winRes=res.filter(function(r){return r.key===best}),winners=winRes.map(function(r){return r.p});
   var allTie=winners.length===res.length,anyCorrect=res.some(function(r){return r.correct});
   var imgP=cur.img?fetchImage(cur.img):Promise.resolve(null);
@@ -760,7 +816,7 @@ async function reveal(){
   var svg=$('resSvg');if(cur.t==='s')svg.removeAttribute('hidden');else svg.setAttribute('hidden','');
   if(cur.t==='s'){
     var items=[{name:cur.rn,val:cur.rv,shape:cur.rs,color:'var(--muted)',kind:'ref',sub:fmtSize(cur.rv)}];
-    order.forEach(function(p){items.push({name:S.names[p],val:tips[p],shape:cur.ts,color:pc(p),kind:'player',sub:fmtSize(tips[p])})});
+    order.forEach(function(p){items.push({name:S.names[p],val:isNone(tips[p])?0:tips[p],shape:cur.ts,color:pc(p),kind:'player',sub:isNone(tips[p])?'–':fmtSize(tips[p])})});
     items.push({name:'Richtig',val:cur.a,shape:cur.ts,color:'var(--ink)',kind:'truth',sub:fmtSize(cur.a)});
     drawChart(svg,items,sizeMax,{pre:true,truthLine:cur.a});
   }
@@ -804,7 +860,9 @@ async function reveal(){
     if(sp>=8)confetti([pc(0)],wb);
     await sleep(500);busy=false;finishReveal();return;
   }
-  if(allTie){
+  if(allTie&&res.every(function(r){return r.none})){
+    label='Ergebnis';name='Zeit abgelaufen';text='Keiner hat rechtzeitig getippt.';
+  }else if(allTie){
     label='Ergebnis';name='Unentschieden';
     text=anyCorrect?(cur.t==='w'?'Alle lagen richtig.':'Alle lagen genau richtig.'):(cur.t==='w'?'Keiner lag richtig, alle gleich weit weg.':'Alle gleich nah dran.');
   }else if(winners.length>1){
@@ -861,10 +919,11 @@ function renderChips(boxId,allId){
   $(allId).textContent=draftCats.length===CATS.length?'Alle abwählen':'Alle auswählen';
 }
 function openSetup(){
-  hideIntro();MODE='local';S=lsGet('sq_game',null);if(S&&typeof S.played!=='number')S.played=0;
+  stopTimer();hideIntro();MODE='local';S=lsGet('sq_game',null);if(S&&typeof S.played!=='number')S.played=0;
   draft=S?S.names.slice():(lsGet('sq_names',null)||['']);
   draftCats=activeCats.slice();namesTouched=false;
   $('optPoints').checked=S?!!S.points:lsGet('sq_points',true);
+  $('optTimer').checked=S?!!S.timer:lsGet('sq_timer',false);
   $('resume').hidden=!S;if(S)$('resume').textContent='Weiterspielen (Runde '+(S.round+1)+')';
   $('nErr').textContent='';renderPlayers();renderChips();
   showOnly('setup');$('scores').hidden=true;$('roundLbl').textContent='';
@@ -884,12 +943,13 @@ function newGame(){
   if(low.some(function(v,i){return low.indexOf(v)!==i})){$('nErr').textContent='Jeder Name darf nur einmal vorkommen';return}
   if(!applyCats())return;
   var pts=$('optPoints').checked;lsSet('sq_points',pts);lsSet('sq_names',list);
-  S={names:list,colors:shuffle([0,1,2,3,4,5]).slice(0,list.length),scores:list.map(function(){return 0}),round:0,points:pts,played:0};
+  var tm=$('optTimer').checked;lsSet('sq_timer',tm);
+  S={names:list,colors:shuffle([0,1,2,3,4,5]).slice(0,list.length),scores:list.map(function(){return 0}),round:0,points:pts,played:0,timer:tm};
   saveGame();enterGame();
 }
 function resumeGame(){
   if(!S||!applyCats())return;
-  S.points=$('optPoints').checked;lsSet('sq_points',S.points);saveGame();enterGame();
+  S.points=$('optPoints').checked;lsSet('sq_points',S.points);S.timer=$('optTimer').checked;lsSet('sq_timer',S.timer);saveGame();enterGame();
 }
 
 /* ---------- Events ---------- */
@@ -898,6 +958,7 @@ $('catAll').addEventListener('click',function(){draftCats=draftCats.length===CAT
 $('go').addEventListener('click',newGame);
 $('resume').addEventListener('click',resumeGame);
 $('ok').addEventListener('click',submitTip);
+$('readyBtn').addEventListener('click',function(){$('readyBtn').hidden=true;showInputs();startTimer();if(cur.t!=='s')try{$('in').focus()}catch(e){}});
 $('okSize').addEventListener('click',submitTip);
 $('in').addEventListener('keydown',function(e){if(e.key==='Enter')submitTip()});
 $('in').addEventListener('input',function(){$('e').textContent=''});
